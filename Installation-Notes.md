@@ -6,6 +6,7 @@
 
   * tar xvzf s3fs-fuse-1.74.tar.gz
   * cd s3fs-fuse-1.74/
+  * ./autogen.sh
   * ./configure --prefix=/usr
   * make
   * make install (as root)
