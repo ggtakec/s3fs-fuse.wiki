@@ -21,7 +21,7 @@ s3fs is stable and is being used in number of production environments, e.g., rsy
 To use it:
 
  - Get an Amazon S3 account! http://aws.amazon.com/s3/
- - Download, compile and install. (see InstallationNotes)
+ - Download, compile and install, (see [Installation Notes](Installation Notes))
  - Specify your Security Credentials (Access Key ID & Secret Access Key) by one of the following methods:
  * using the passwd_file command line option
  * setting the AWSACCESSKEYID and AWSSECRETACCESSKEY environment variables
