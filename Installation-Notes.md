@@ -54,17 +54,28 @@ Install prerequisites before compiling:
   * yum install openssl-devel
   * yum install mailcap
 
-Installing on centOS 6 (s3fs version 1.74)  Please make sure you understand what this script is doing before using to make sure it won't cause any other issues. Use at your own risk.
-`#Run as root...
+### Installing on centOS 6 (s3fs version 1.74)  
+
+Please make sure you understand what this script is doing before using to make sure it won't cause any other issues. Use at your own risk.
+
+
+\#Run as root...
 yum install -y gcc libstdc++-devel gcc-c++ curl-devel libxml2-devel openssl-devel mailcap
 
-#Can't use yum for fuse need a different version than is available
+\#Can't use yum for fuse need a different version than is available
+
 wget http://sourceforge.net/projects/fuse/files/fuse-2.X/2.8.5/fuse-2.8.5.tar.gz/download
+
 tar zxvf fuse-2.8.5.tar.gz
+
 cd fuse-2.8.5/ && ./configure && make && make install
-echo -e '\n/usr/local/lib' >> /etc/ld.so.conf
+
+echo -e '\\n/usr/local/lib' >> /etc/ld.so.conf
+
 ldconfig
 
 wget http://s3fs.googlecode.com/files/s3fs-1.74.tar.gz
+
 tar zxvf s3fs-1.74.tar.gz
-(cd s3fs-1.74/ && autoreconf --install && export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig && ./configure --prefix=/usr && make && make install)`
+
+(cd s3fs-1.74/ && autoreconf --install && export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig && ./configure --prefix=/usr && make && make install)
