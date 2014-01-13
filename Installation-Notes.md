@@ -60,6 +60,7 @@ Please make sure you understand what this script is doing before using to make s
 
 
 \#Run as root...
+
 yum install -y gcc libstdc++-devel gcc-c++ curl-devel libxml2-devel openssl-devel mailcap
 
 \#Can't use yum for fuse need a different version than is available
