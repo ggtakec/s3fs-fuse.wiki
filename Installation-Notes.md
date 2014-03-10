@@ -26,7 +26,7 @@
 
 ## Debian / Ubuntu
 
-Tested on Ubuntu 10.10
+Tested on Ubuntu 10.10, Ubuntu 12.04.3 LTS
 
 Install prerequisites before compiling:
  * apt-get install build-essential
@@ -36,6 +36,7 @@ Install prerequisites before compiling:
  * apt-get install libxml2-dev
  * apt-get install mime-support 
  * apt-get install automake
+ * apt-get install libtool
 
 
 ## Fedora / CentOS
