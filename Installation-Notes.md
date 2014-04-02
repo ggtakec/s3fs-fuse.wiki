@@ -55,6 +55,7 @@ Install prerequisites before compiling:
   * yum install libxml2-devel
   * yum install openssl-devel
   * yum install mailcap
+  * yum install automake
 
 ### Installing on centOS 6 (s3fs version 1.74)  
 
