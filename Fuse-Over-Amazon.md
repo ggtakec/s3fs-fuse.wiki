@@ -20,18 +20,18 @@ s3fs is stable and is being used in number of production environments, e.g., rsy
 
 To use it:
 
- - Get an Amazon S3 account! http://aws.amazon.com/s3/
- - Download, compile and install, (see [Installation Notes](Installation Notes))
- - Specify your Security Credentials (Access Key ID & Secret Access Key) by one of the following methods:
- * using the passwd_file command line option
- * setting the AWSACCESSKEYID and AWSSECRETACCESSKEY environment variables
- * using a .passwd-s3fs file in your home directory
- * using the system-wide /etc/passwd-s3fs file
- - do this:
+ 1. Get an Amazon S3 account! http://aws.amazon.com/s3/
+ 2. Download, compile and install, (see [Installation Notes](Installation Notes))
+ 3. Specify your Security Credentials (Access Key ID & Secret Access Key) by one of the following methods:
+   * using the passwd_file command line option
+   * setting the AWSACCESSKEYID and AWSSECRETACCESSKEY environment variables
+   * using a .passwd-s3fs file in your home directory
+   * using the system-wide /etc/passwd-s3fs file
+ 4. do this:
 
-```
-/usr/bin/s3fs mybucket /mnt
-```
+  ```
+  /usr/bin/s3fs mybucket /mnt
+  ```
 
 
 That's it! the contents of your amazon bucket "mybucket" should now be accessible read/write in /mnt.
