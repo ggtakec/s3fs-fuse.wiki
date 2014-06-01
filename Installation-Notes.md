@@ -7,17 +7,17 @@
   * tar xvzf s3fs-fuse-1.74.tar.gz
   * cd s3fs-fuse-1.74/
   * ./autogen.sh
-  * ./configure --prefix=/usr
+  * ./configure --prefix=/usr                      (*1)
   * make
   * make install (as root)
 
 
-### From github repository
+## From github repository
 
   * git clone git@github.com:s3fs-fuse/s3fs-fuse
   * cd s3fs-fuse/
   * autoreconf --install (or ./autogen.sh)
-  * ./configure --prefix=/usr
+  * ./configure --prefix=/usr                      (*1)
   * make
   * make install (as root)
 
@@ -32,7 +32,7 @@ Install prerequisites before compiling:
  * apt-get install build-essential
  * apt-get install libfuse-dev
  * apt-get install fuse-utils
- * apt-get install libcurl4-openssl-dev
+ * apt-get install libcurl4-openssl-dev            (*2)
  * apt-get install libxml2-dev
  * apt-get install mime-support 
  * apt-get install automake
@@ -53,18 +53,18 @@ Install prerequisites before compiling:
   * yum install fuse-devel
   * yum install curl-devel
   * yum install libxml2-devel
-  * yum install openssl-devel
+  * yum install openssl-devel                    (*2)
   * yum install mailcap
   * yum install automake
 
-### Installing on centOS 6 (s3fs version 1.74)  
+## Installing on centOS 6 (s3fs version 1.74)  
 
 Please make sure you understand what this script is doing before using to make sure it won't cause any other issues. Use at your own risk.
 
 
 \#Run as root...
 
-yum install -y gcc libstdc++-devel gcc-c++ curl-devel libxml2-devel openssl-devel mailcap
+yum install -y gcc libstdc++-devel gcc-c++ curl-devel libxml2-devel openssl-devel mailcap      (*2)
 
 \#Can't use yum for fuse need a different version than is available
 
@@ -83,3 +83,19 @@ wget http://s3fs.googlecode.com/files/s3fs-1.74.tar.gz
 tar zxvf s3fs-1.74.tar.gz
 
 (cd s3fs-1.74/ && autoreconf --install && export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig && ./configure --prefix=/usr && make && make install)
+
+# Explanatory note
+### Common for building(*1, *2)
+Latest master branch supports three libraries about SSL, those are OpenSSL, NSS and GnuTLS(gcrypt and nettle).
+You should use the library as same as that is linked in libcurl. The libcurl supports OpenSSL, NSS, GnuTLS etc, you should confirm which library is linked by libcurl.
+(ex. "curl --version" command shows libcurl types and version.)
+
+(*1)
+You can specify following configure option:
+ * Use OpenSSL    **--with-openssl**_(default)_
+ * Use NSS        **--with-nss**
+ * Use GnuTLS     **--with-gnutls**_(or --with-gnutls --with-nettle)_
+
+(*2)
+Depending on a library to use, please install the developer package.
+
