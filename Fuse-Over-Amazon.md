@@ -146,6 +146,9 @@ s3fs will retry s3 transactions on certain error conditions. The default retry c
  * **norenameapi**
   * for a distributed object storage which is compatibility  S3  API without  PUT(copy  api).   This  option is a subset of nocopyapi option.
 
+ * **use_path_request_style**
+  * Enable compatibility with  S3-like APIs which do not  support  the virtual-host  request  style,  by  using  the older path request style.
+
 # Details
 
 If enabled via "use_cache" option, s3fs automatically maintains a local cache of files in the folder specified by use_cache. Whenever s3fs needs to read or write a file on s3 it first downloads the entire file locally to the folder specified by use_cache and operates on it. When fuse release() is called, s3fs will re-upload the file to s3 if it has been changed. s3fs uses md5 checksums to minimize downloads from s3. Note: this is different from the stat cache (see below).
@@ -207,6 +210,8 @@ Older changes list is in [GoogleCodes](https://code.google.com/p/s3fs/source/lis
   * A: No!
  * Q: I renamed a folder and now all of the files in that folder are gone! What the?!?
   * A: Rename it back and your files will be back. s3fs does not support deep directory rename and doesn't check for it either.
+ * Q: I have 'Check bucket failed' errors when trying to mount an S3-like storage, what now ?
+  * A: try using the use_path_request_style option.
 
 # Limitations
  * server side copies are not possible - due to how FUSE orchestrates the low level instructions, the file must first be downloaded to the client and then uploaded to the new location
