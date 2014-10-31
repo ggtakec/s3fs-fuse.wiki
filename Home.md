@@ -4,6 +4,8 @@ Welcome to the s3fs-fuse wiki!
 
 ### [Installation Notes](https://github.com/s3fs-fuse/s3fs-fuse/wiki/Installation-Notes)
 
+### [Google Cloud Storage configuration](https://github.com/s3fs-fuse/s3fs-fuse/wiki/Google-Cloud-Storage)
+
 ### Code License
 [GNU GPL v2](http://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 
