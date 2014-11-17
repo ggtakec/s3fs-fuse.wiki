@@ -30,7 +30,8 @@
 ### Tested on Ubuntu 14.04 LTS
 
 Install prerequisites before compiling
-  * apt-get install build-essential git libfuse-dev libcurl4-openssl-dev libxml2-dev mime-support automake libtool
+  * apt-get install build-essential git libfuse-dev libcurl4-openssl-dev libxml2-dev mime-support automake lib tool
+  * apt-get install pkg-config libssl-dev                  (*3)
 
 Git clone source, configure, make and install
   * git clone https://github.com/s3fs-fuse/s3fs-fuse
@@ -112,3 +113,5 @@ You can specify following configure option:
 (*2)
 Depending on a library to use, please install the developer package.
 
+(*3)
+Some OS(ubuntu 14.10 etc) needs these packages. 
