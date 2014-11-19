@@ -90,7 +90,8 @@ s3fs will retry s3 transactions on certain error conditions. The default retry c
   * use Amazon's Reduced Redundancy Storage
 
  * **use_sse** (default="" which means disabled)
-  * use Amazon’s Server Site Encryption.
+  * set 1 for Amazon’s Server Site Encryption, or
+  * specify the path to the Customer-Provided Encryption Keys (SSE-C)
 
  * **passwd_file** (default="")
   * specify the path to the password file, over-rides looking for the password in in $HOME/.passwd-s3fs and /etc/passwd-s3fs
@@ -233,5 +234,4 @@ Here is a list of other Amazon S3 filesystems:
  * http://code.google.com/p/s3fs-fuse/
  * http://s3backer.googlecode.com
  * http://code.google.com/p/s3ql
-
 
