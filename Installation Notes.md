@@ -30,7 +30,7 @@
 ### Tested on Ubuntu 14.04 LTS
 
 Install prerequisites before compiling
-  * apt-get install build-essential git libfuse-dev libcurl4-openssl-dev libxml2-dev mime-support automake lib tool
+  * apt-get install build-essential git libfuse-dev libcurl4-openssl-dev libxml2-dev mime-support automake libtool
   * apt-get install pkg-config libssl-dev                  (*3)
 
 Git clone source, configure, make and install
