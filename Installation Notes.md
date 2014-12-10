@@ -14,7 +14,7 @@
 
 ## From github repository
 
-  * git clone git@github.com:s3fs-fuse/s3fs-fuse
+  * git clone https://github.com/s3fs-fuse/s3fs-fuse.git
   * cd s3fs-fuse/
   * autoreconf --install (or ./autogen.sh)
   * ./configure --prefix=/usr                      (*1)
