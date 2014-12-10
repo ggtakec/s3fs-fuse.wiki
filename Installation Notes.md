@@ -3,24 +3,24 @@
 ## From released tarball or zip
 
 **Download:** [Latest version](https://github.com/s3fs-fuse/s3fs-fuse/releases)
-
-  * tar xvzf s3fs-fuse-1.74.tar.gz
-  * cd s3fs-fuse-1.74/
-  * ./autogen.sh
-  * ./configure --prefix=/usr                      (*1)
-  * make
-  * make install (as root)
-
+```bash
+  tar xvzf s3fs-fuse-1.74.tar.gz
+  cd s3fs-fuse-1.74/
+  ./autogen.sh
+  ./configure --prefix=/usr # See (*1)
+  make
+  make install (as root)
+```
 
 ## From github repository
-
-  * git clone https://github.com/s3fs-fuse/s3fs-fuse.git
-  * cd s3fs-fuse/
-  * autoreconf --install (or ./autogen.sh)
-  * ./configure --prefix=/usr                      (*1)
-  * make
-  * make install (as root)
-
+```bash
+git clone https://github.com/s3fs-fuse/s3fs-fuse.git
+cd s3fs-fuse/
+autoreconf --install (or ./autogen.sh)
+./configure --prefix=/usr # See (*1)
+make
+make install (as root)
+```
 
 # Notes for Specific Operating Systems
 
@@ -28,31 +28,30 @@
 
 
 ### Tested on Ubuntu 14.04 LTS
-
-Install prerequisites before compiling
-  * apt-get install build-essential git libfuse-dev libcurl4-openssl-dev libxml2-dev mime-support automake libtool
-  * apt-get install pkg-config libssl-dev                  (*3)
-
-Git clone source, configure, make and install
-  * git clone https://github.com/s3fs-fuse/s3fs-fuse
-  * cd s3fs-fuse/
-  * ./autogen.sh
-  * ./configure --prefix=/usr --with-openssl                (*1)
-  * make
-  * sudo make install
-
+Install prerequisites, clone source, configure, make and install:
+```bash
+apt-get install build-essential git libfuse-dev libcurl4-openssl-dev libxml2-dev mime-support automake libtool
+apt-get install pkg-config libssl-dev # See (*3)
+git clone https://github.com/s3fs-fuse/s3fs-fuse
+cd s3fs-fuse/
+./autogen.sh
+./configure --prefix=/usr --with-openssl # See (*1)
+make
+sudo make install
+```
 ### Tested on Ubuntu 10.10, Ubuntu 12.04.3 LTS
 
-Install prerequisites before compiling:
- * apt-get install build-essential
- * apt-get install libfuse-dev
- * apt-get install fuse-utils
- * apt-get install libcurl4-openssl-dev            (*2)
- * apt-get install libxml2-dev
- * apt-get install mime-support 
- * apt-get install automake
- * apt-get install libtool
-
+Install prerequisites, clone source, configure, make and install:
+```bash
+apt-get install build-essential libfuse-dev fuse-utils libxml2-dev mime-support automake libtool
+apt-get install libcurl4-openssl-dev # See (*2) 
+git clone https://github.com/s3fs-fuse/s3fs-fuse
+cd s3fs-fuse/
+./autogen.sh
+./configure --prefix=/usr --with-openssl # See (*1)
+make
+sudo make install
+```
 ## Fedora / CentOS
 
 Tested on Fedora 14 Desktop Edition and CentOS 5.5 (*Note:* on Nov 25, 2010 with s3fs version 1.16, newer versions of s3fs have not been formally tested on these platforms)
@@ -60,27 +59,24 @@ Tested on Fedora 14 Desktop Edition and CentOS 5.5 (*Note:* on Nov 25, 2010 with
 **Note:** See the comment below on how to get FUSE 2.8.4 installed on CentOS 5.5
 
 Install prerequisites before compiling:
-  * yum install gcc
-  * yum install libstdc++-devel
-  * yum install gcc-c++
-  * yum install fuse
-  * yum install fuse-devel
-  * yum install curl-devel
-  * yum install libxml2-devel
-  * yum install openssl-devel                    (*2)
-  * yum install mailcap
-  * yum install automake
-
+```bash
+yum install gcc libstdc++-devel gcc-c++ fuse fuse-devel curl-devel libxml2-devel mailcap 
+git clone https://github.com/s3fs-fuse/s3fs-fuse
+cd s3fs-fuse/
+./autogen.sh
+./configure --prefix=/usr --with-openssl # See (*1)
+make
+sudo make install
+```
 ## Installing on centOS 6 (s3fs version 1.74)  
 
 Please make sure you understand what this script is doing before using to make sure it won't cause any other issues. Use at your own risk.
 
+```bash
+#Run as root...
+yum install -y gcc libstdc++-devel gcc-c++ curl-devel libxml2-devel openssl-devel mailcap # See (*2)
 
-\#Run as root...
-
-yum install -y gcc libstdc++-devel gcc-c++ curl-devel libxml2-devel openssl-devel mailcap      (*2)
-
-\#Can't use yum for fuse need a different version than is available
+#Can't use yum for fuse need a different version than is available
 
 wget http://sourceforge.net/projects/fuse/files/fuse-2.X/2.8.5/fuse-2.8.5.tar.gz/download
 
@@ -97,7 +93,7 @@ wget http://s3fs.googlecode.com/files/s3fs-1.74.tar.gz
 tar zxvf s3fs-1.74.tar.gz
 
 (cd s3fs-1.74/ && autoreconf --install && export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig && ./configure --prefix=/usr && make && make install)
-
+```
 # Explanatory note
 ### Common for building(*1, *2)
 Latest master branch supports three libraries about SSL, those are OpenSSL, NSS and GnuTLS(gcrypt and nettle).
