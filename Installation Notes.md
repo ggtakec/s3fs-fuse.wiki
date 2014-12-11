@@ -68,6 +68,16 @@ cd s3fs-fuse/
 make
 sudo make install
 ```
+## Installing on Amazon Linux AMI
+```bash
+yum install -y gcc libstdc++-devel gcc-c++ fuse fuse-devel curl-devel libxml2-devel mailcap automake openssl-devel
+git clone https://github.com/s3fs-fuse/s3fs-fuse
+cd s3fs-fuse/
+./autogen.sh
+./configure --prefix=/usr --with-openssl
+make
+sudo make install
+```
 ## Installing on centOS 6 (s3fs version 1.74)  
 
 Please make sure you understand what this script is doing before using to make sure it won't cause any other issues. Use at your own risk.
