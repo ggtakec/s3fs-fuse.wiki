@@ -234,4 +234,4 @@ Here is a list of other Amazon S3 filesystems:
  * http://code.google.com/p/s3fs-fuse/
  * http://s3backer.googlecode.com
  * http://code.google.com/p/s3ql
-
+ * https://github.com/danilop/yas3fs
