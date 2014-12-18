@@ -235,3 +235,7 @@ Here is a list of other Amazon S3 filesystems:
  * http://s3backer.googlecode.com
  * http://code.google.com/p/s3ql
  * https://github.com/danilop/yas3fs
+
+Other tools that combine with s3fs in useful ways:
+
+ * [S3Proxy](https://github.com/andrewgaul/s3proxy) - allows applications using the S3 API to access other object stores, e.g., EMC Atmos, Microsoft Azure, OpenStack Swift
