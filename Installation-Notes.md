@@ -30,8 +30,8 @@ make install (as root)
 ### Tested on Ubuntu 14.04 LTS
 Install prerequisites, clone source, configure, make and install:
 ```bash
-apt-get install build-essential git libfuse-dev libcurl4-openssl-dev libxml2-dev mime-support automake libtool
-apt-get install pkg-config libssl-dev # See (*3)
+sudo apt-get install build-essential git libfuse-dev libcurl4-openssl-dev libxml2-dev mime-support automake libtool
+sudo apt-get install pkg-config libssl-dev # See (*3)
 git clone https://github.com/s3fs-fuse/s3fs-fuse
 cd s3fs-fuse/
 ./autogen.sh
@@ -43,8 +43,8 @@ sudo make install
 
 Install prerequisites, clone source, configure, make and install:
 ```bash
-apt-get install build-essential libfuse-dev fuse-utils libxml2-dev mime-support automake libtool
-apt-get install libcurl4-openssl-dev # See (*2) 
+sudo apt-get install build-essential libfuse-dev fuse-utils libxml2-dev mime-support automake libtool
+sudo apt-get install libcurl4-openssl-dev # See (*2) 
 git clone https://github.com/s3fs-fuse/s3fs-fuse
 cd s3fs-fuse/
 ./autogen.sh
