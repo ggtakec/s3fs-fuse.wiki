@@ -6,5 +6,6 @@ Google offers a mostly S3-compatible API to its Cloud Storage offering.  However
 s3fs ${YOUR_BUCKET_NAME} ${YOUR_MOUNT_POINT} \
     -o nomultipart \
     -o passwd_file=${YOUR_PASSWORD_FILE} \
+    -o sigv2 \
     -o url=https://storage.googleapis.com
 ```
