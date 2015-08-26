@@ -14,6 +14,12 @@ s3fs ${YOUR_BUCKET_NAME} ${YOUR_MOUNT_POINT} \
 
 ### First, install s3fs-fuse (includes dummy Debian package creation)
 
+You have to have fpm (https://github.com/jordansissel/fpm) installed:
+    apt-get install ruby ruby-dev
+    gem install fpm
+
+Install s3fs:
+
     git clone https://github.com/s3fs-fuse/s3fs-fuse.git
     cd s3fs-fuse
     ./autogen.sh
@@ -25,7 +31,7 @@ s3fs ${YOUR_BUCKET_NAME} ${YOUR_MOUNT_POINT} \
      dpkg -i *.deb
      rm -fr /tmp/destdir
 
-If you don't want to create debian package, just omit the above command from DESTDIR directive until the end (meaning just run make install)
+If you don't want to create the Debian package, just omit the above command from DESTDIR directive until the end (meaning just run make install), and of course do not install ruby + fpm.
 
 ### Get credentials 
 
