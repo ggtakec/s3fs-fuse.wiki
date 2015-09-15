@@ -204,7 +204,7 @@ Older changes list is in [GoogleCodes](https://code.google.com/p/s3fs/source/lis
   * Try updating your version of libcurl: I've used 7.16 and 7.17
  * Q: when I mount a bucket only the current user can see it; other users cannot; how do I allow other users to see it? ...why do I see "d?????????" in directory listings? A: use 'allow_other'
   * /usr/bin/s3fs -o allow_other mybucket /mnt
-  * or from /etc/fstab: s3fs#mybucket /mnt fuse allow_other 0 0
+  * or from /etc/fstab: s3fs#mybucket /mnt fuse _netdev,allow_other 0 0
  * Q: How does the local file cache work?
   * A: It is unbounded! if you want you can use a cron job (e.g., script in /etc/cron.daily) to periodically purge "~/.s3fs"... due to the reference nature of posix file systems a periodic purge will *not* interfere with the normal operation of s3fs local file cache...!
  * Q: s3fs uses x-amz-meta custom meta headers... will s3fs clobber any existing x-amz-meta custom header headers?
