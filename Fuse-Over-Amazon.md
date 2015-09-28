@@ -213,6 +213,8 @@ Older changes list is in [GoogleCodes](https://code.google.com/p/s3fs/source/lis
   * A: Rename it back and your files will be back. s3fs does not support deep directory rename and doesn't check for it either.
  * Q: I have 'Check bucket failed' errors when trying to mount an S3-like storage, what now ?
   * A: try using the use_path_request_style option.
+ * Q: Could not connect at booting
+  * A: Try to add “_netdev” option to s3fs entry in fstab.
 
 # Limitations
  * server side copies are not possible - due to how FUSE orchestrates the low level instructions, the file must first be downloaded to the client and then uploaded to the new location
