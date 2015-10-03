@@ -6,6 +6,11 @@ Please submit usage/support questions to the [Issues](https://github.com/s3fs-fu
 
 # What's New
 
+ * [v1.79](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.79) fixed many bugs etc.
+ * [v1.78](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.78) supported for SSE-C, and fixed some bugs.
+ * [v1.77](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.77) fixed curl ssl problems etc.
+ * [v1.76](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.76) fixed some bugs
+ * [v1.75](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.75) fixed some bugs and for MacOSX build
  * [v1.74](https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.74) initial version in Github, same as in [googlecodes v1.74](http://s3fs.googlecode.com/files/s3fs-1.74.tar.gz)
 
 Older version is in [GoogleCodes](https://code.google.com/p/s3fs/), please refer to it for the version before v1.74.
@@ -141,6 +146,9 @@ s3fs will retry s3 transactions on certain error conditions. The default retry c
  * **noxmlns**
   * disable  registing  xml name space for response of ListBucketResult and ListVersionsResult etc. Default name space is looked up from "http://s3.amazonaws.com/doc/2006-03-01".
 
+ * **iam_role** ( default is no role )
+  * set the IAM Role that will supply the credentials from the instance meta-data. specify only IAM role name.
+
  * **nocopyapi**
   * for  a  distributed object storage which is compatibility S3 API without PUT(copy api).  If you set this option, s3fs do not  use PUT  with  "x-amz-copy-source"(copy  api).
 
@@ -149,6 +157,12 @@ s3fs will retry s3 transactions on certain error conditions. The default retry c
 
  * **use_path_request_style**
   * Enable compatibility with  S3-like APIs which do not  support  the virtual-host  request  style,  by  using  the older path request style.
+
+ * **dbglevel** ( default="crit" )
+  * Set the debug message level. set value as crit(critical), err(error), warn(warning), info(information), dbg(debug) to debug level. default debug level is critical. If s3fs run with "-d" option, the debug level is set information. When s3fs catch the signal SIGUSR2, the debug level is bumpup.
+
+ * **curldbg**
+  * Put the debug message from libcurl when this option is specified.
 
 # Details
 
