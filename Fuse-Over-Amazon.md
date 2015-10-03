@@ -228,7 +228,8 @@ Older changes list is in [GoogleCodes](https://code.google.com/p/s3fs/source/lis
  * Q: I have 'Check bucket failed' errors when trying to mount an S3-like storage, what now ?
   * A: try using the use_path_request_style option.
  * Q: Could not connect at booting
-  * A: Try to add “_netdev” option to s3fs entry in fstab.
+  * A: Try to add “_netdev” option to s3fs entry in fstab, it waits mounting until network up.
+  * A: Start netfs service on your instance, it loads fuse module to system(by modprobe).
 
 # Limitations
  * server side copies are not possible - due to how FUSE orchestrates the low level instructions, the file must first be downloaded to the client and then uploaded to the new location
