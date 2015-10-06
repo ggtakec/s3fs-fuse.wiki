@@ -94,9 +94,37 @@ s3fs will retry s3 transactions on certain error conditions. The default retry c
  * **use_rrs** (default="" which means diabled)
   * use Amazon's Reduced Redundancy Storage
 
- * **use_sse** (default="" which means disabled)
-  * set 1 for Amazon’s Server Site Encryption, or
-  * specify the path to the Customer-Provided Encryption Keys (SSE-C)
+ * **use_sse** (default is disable)
+  * not specify use_sse option  
+default is SSE-DISABLE
+  * "use_sse" or "use_sse=1"(old type parameter)  
+uses Amazon S3-managed encryption keys
+  * "use_sse=custom:'filepath'" or "use_sse='filepath'"(old type parameter)  
+uses customer-provided encryption keys.  
+The custom key file must be 600 permission.  
+The file can have some lines, each line is one SSE-C key.  
+The first line in file is used as Customer-Provided Encryption Keys for uploading and changing headers etc.  
+If there are some keys after first line, those are used downloading object which are encrypted by not first key.  
+So that, you can keep all SSE-C keys in file, that is SSE-C key history.  
+  * "use_sse=custom"  
+If you specify "custom"("c") without file path, you need to set custom key by load_sse_c option or AWSSSECKEYS environment.  
+(AWSSSECKEYS environment has some SSE-C keys with ":" separator.)  
+This option is used to decide the SSE type.  
+So that if you do not want to encrypt a object object at uploading, but you need to decrypt encrypted object at downloaing, you can use load_sse_c option instead of this option.  
+  * "use_sse=kmsid" or "use_sse=kmsid:'kms id'"  
+uses the master key which you manage in AWS KMS.  
+You can use "k" for short "kmsid".  
+If you san specify SSE-KMS type with your 'kms id' in AWS KMS, you can set it after "kmsid:"(or "k:").  
+If you specify only "kmsid"("k"), you need to set AWSSSEKMSID environment which value is 'kms id'.  
+  * notice  
+You must be careful about that you can not use the KMS id which is not same EC2 region.
+
+ * **load_sse_c** - specify SSE-C keys
+  * Specify the custom-provided encription keys file path for decrypting at duwnloading.  
+If you use the custom-provided encription key at uploading, you specify with "use_sse=custom".  
+The file has many lines, one line means one custom key.  
+So that you can keep all SSE-C keys in file, that is SSE-C key history.  
+AWSSSECKEYS environment is as same as this file contents.
 
  * **passwd_file** (default="")
   * specify the path to the password file, over-rides looking for the password in in $HOME/.passwd-s3fs and /etc/passwd-s3fs
